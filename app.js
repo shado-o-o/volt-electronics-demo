@@ -697,15 +697,22 @@ const PRODUCTS = [
   });
 })();
 
-/* demo checkout button */
+/* checkout button -> checkout page (demo: the order is placed in the browser) */
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-checkout]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var t = document.querySelector("[data-toast]");
-      if (!t) return;
-      t.textContent = "هذا نموذج تجريبي — إتمام الشراء غير مفعّل";
-      t.classList.add("on");
-      setTimeout(function () { t.classList.remove("on"); }, 2600);
+      var items = [];
+      try { items = JSON.parse(localStorage.getItem("demo-cart-" + STORE.key)) || []; } catch (e) {}
+      if (!items.length) {
+        var t = document.querySelector("[data-toast]");
+        if (t) {
+          t.textContent = "سلتك فارغة — أضِف قطعة أولًا";
+          t.classList.add("on");
+          setTimeout(function () { t.classList.remove("on"); }, 2400);
+        }
+        return;
+      }
+      window.location.href = "checkout.html";
     });
   });
 });
