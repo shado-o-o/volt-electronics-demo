@@ -1,0 +1,111 @@
+/* ============================================================
+   Checkout page — demo only, no data leaves the browser.
+   Uses the same design tokens as the storefront.
+   ============================================================ */
+
+/* hidden must win over the display values below */
+.ck [hidden]{display:none!important}
+
+/* ---------- page shell ---------- */
+.ck{padding:clamp(16px,3vw,30px) 0 clamp(34px,5vw,64px)}
+.crumb{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); margin-bottom:14px}
+.crumb a:hover{color:var(--primary)}
+.crumb b{color:var(--ink); font-weight:600}
+
+/* ---------- layout: form first on mobile, summary on the side from 900px ---------- */
+.ck-grid{display:grid; gap:16px}
+@media (min-width:900px){
+  .ck-grid{grid-template-columns:1.3fr .9fr; gap:22px; align-items:start}
+  .ck-side{position:sticky; top:calc(var(--hdr-h) + 18px)}
+}
+.ck-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(16px,3vw,26px); box-shadow:var(--shadow)}
+.ck-card h2{font-size:clamp(19px,2.6vw,25px); margin-bottom:4px}
+.ck-h3{font-size:clamp(16px,2.2vw,19px); margin:22px 0 10px}
+.ck-sub{color:var(--muted); font-size:13.5px; margin-bottom:16px}
+.ck-count{font-family:var(--font-body); font-size:13px; font-weight:500; color:var(--muted)}
+
+/* ---------- fields ---------- */
+.field{margin-bottom:14px}
+.field label{display:block; font-size:13.5px; font-weight:600; margin-bottom:6px}
+.field input,.field textarea{
+  width:100%; min-width:0; min-height:48px; border:1px solid var(--line);
+  border-radius:var(--radius-sm); background:var(--bg); padding:12px 14px; outline:0;
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+.field textarea{min-height:132px; resize:vertical; line-height:1.6}
+.field input:focus,.field textarea:focus{border-color:var(--primary); box-shadow:0 0 0 4px var(--primary-soft)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted); opacity:.8}
+.field .msg{display:none; color:#C0392B; font-size:12.5px; margin-top:6px}
+.field.err input,.field.err textarea{border-color:#C0392B; box-shadow:0 0 0 4px rgba(192,57,43,.10)}
+.field.err .msg{display:block}
+.row2{display:grid; gap:0 14px}
+@media (min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+
+/* ---------- payment choice ---------- */
+.pay-list{display:grid; gap:10px; margin-bottom:10px}
+.pay-opt{
+  display:flex; gap:10px; align-items:flex-start; cursor:pointer;
+  border:1px solid var(--line); border-radius:var(--radius-sm);
+  background:var(--bg); padding:12px 14px; transition:border-color .18s ease, background .18s ease;
+}
+.pay-opt:hover{border-color:var(--primary)}
+.pay-opt input{margin:5px 0 0; accent-color:var(--primary); flex:0 0 auto}
+.pay-opt b{display:block; font-size:14px; font-weight:700}
+.pay-opt small{display:block; color:var(--muted); font-size:12.5px; line-height:1.5}
+.pay-opt:has(input:checked){border-color:var(--primary); background:var(--primary-soft)}
+.pay-hint{
+  display:none; font-size:12.5px; line-height:1.7; color:var(--muted);
+  background:var(--primary-soft); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:12px;
+}
+.pay-hint.on{display:block}
+.ck-terms{font-size:12px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.7}
+
+/* ---------- order summary ---------- */
+.sum-items{display:grid; gap:12px; margin:6px 0 14px}
+.sum-item{display:flex; gap:12px; align-items:center}
+.sum-item img{width:60px; height:60px; border-radius:12px; object-fit:cover; background:var(--primary-soft); flex:0 0 auto}
+.si-main{flex:1 1 auto; min-width:0}
+.si-main b{display:block; font-size:13.5px; line-height:1.45}
+.si-main small{display:block; color:var(--muted); font-size:12px}
+.si-price{font-size:13.5px; white-space:nowrap}
+.sum-row{display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:9px 0; border-top:1px dashed var(--line)}
+.sum-row.total{border-top:1px solid var(--line); font-size:17px; font-weight:700; padding-top:12px; margin-top:2px}
+.ck-note{font-size:12.5px; color:var(--muted); margin-top:10px}
+.ck-back{display:inline-block; font-size:13px; font-weight:600; color:var(--primary); margin-top:14px}
+.ck-back:hover{text-decoration:underline}
+
+/* ---------- empty cart ---------- */
+.ck-empty{text-align:center; padding:34px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
+.ck-empty b{display:block; font-family:var(--font-head); font-size:20px; margin-bottom:6px}
+.ck-empty p{color:var(--muted); font-size:14px; margin-bottom:16px}
+
+/* ---------- confirmation ---------- */
+.ck-done{
+  text-align:center; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:clamp(26px,5vw,52px) clamp(16px,3vw,30px); box-shadow:var(--shadow);
+}
+.ck-done .tick{
+  width:64px; height:64px; border-radius:50%; margin:0 auto 16px;
+  display:grid; place-items:center; background:var(--primary-soft); color:var(--primary);
+}
+.ck-done h2{font-size:clamp(21px,3vw,29px); margin-bottom:6px}
+.ck-done > p{color:var(--muted); font-size:14px}
+.ordno{
+  display:inline-block; margin:14px 0 4px; padding:7px 18px; border-radius:999px;
+  background:var(--primary-soft); color:var(--primary);
+  font-family:var(--font-body); font-weight:700; font-size:14px; letter-spacing:.4px;
+}
+.done-list{list-style:none; padding:0; margin:20px auto 0; max-width:46ch; display:grid; gap:10px; text-align:start}
+.done-list li{display:flex; gap:10px; font-size:13.5px; color:var(--muted); line-height:1.65}
+.done-list li svg{flex:0 0 auto; margin-top:3px; color:var(--primary)}
+.done-box{
+  margin:22px auto 0; max-width:46ch; text-align:start;
+  border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden;
+}
+.done-box .dr{display:flex; justify-content:space-between; gap:12px; padding:10px 14px; font-size:13.5px; border-top:1px solid var(--line)}
+.done-box .dr:first-child{border-top:0}
+.done-box .dr span{color:var(--muted); flex:0 0 auto}
+.done-box .dr b{font-weight:600; text-align:end; word-break:break-word}
+.done-box .dr.total{background:var(--primary-soft)}
+.done-box .dr.total b{color:var(--primary); font-weight:700}
+.ck-done .acts{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px}
